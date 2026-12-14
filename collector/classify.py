@@ -62,8 +62,10 @@ def classify(item: dict, source: dict) -> dict:
         apply += [w for w in hits(title, r.get("applyExtra", [])) if w not in apply]
     topic = hits(title, r["topic"])
     target = hits(full, r["target"])
-    # 우리 기관이 직접 참여하는 사업 분야(keywords.json의 ownField): 제목에 있으면 본문에 '공공기관' 같은 말이 없어도 대상으로 친다
-    for w in hits(title, r.get("ownField", [])):
+    # 우리 기관이 직접 참여하는 사업 분야(keywords.json의 ownField): 제목에 있으면 본문에 '공공기관' 같은 말이 없어도
+    # 대상으로 치고, 주제도 맞는 것으로 본다(아래 topic_like) → 공모 유형만 있으면 A
+    own = hits(title, r.get("ownField", []))
+    for w in own:
         if w not in target:
             target.append(w)
     for w in context_hits(item.get("files") or "", r["target"]):   # 첨부파일 글자 (엑셀: 첨부 포함 본문에서 대상 확인)
@@ -72,7 +74,7 @@ def classify(item: dict, source: dict) -> dict:
     ulsan = hits(full if source.get("group") != "울산" else title, r["ulsan"])
     excl = hits(title, r["exclude"])
     # 엑셀 '울산 — 주제 가점': 제목의 석유화학·비축·에너지·산업단지·협의체는 주제처럼 친다 ('울산' 자체는 제외)
-    topic_like = topic or [w for w in hits(title, r["ulsan"]) if w != "울산"]
+    topic_like = topic or [w for w in hits(title, r["ulsan"]) if w != "울산"] or own
 
     # '공모전'·'선정결과'처럼 포함 키워드를 품은 제외 단어 때문에 생기는 중복 표시 정리
     if "공모전" in excl and apply == ["공모"]:
