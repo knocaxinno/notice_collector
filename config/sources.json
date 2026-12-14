@@ -1,5 +1,5 @@
 {
-  "_comment": "모니터링 대상 목록. 1~23번은 'AI공모사업_모니터링_대상목록_20261208.xlsx'의 '모니터링 대상' 시트를 옮긴 것이고, 24·25번(KEIT S-ROME 과제공고·수요조사)은 2026-12-10에 추가했습니다. enabled를 false로 바꾸면 수집에서 빠집니다. parser는 collector/parsers.py의 함수 이름입니다. fastFail이 true인 게시판은 GitHub 서버(해외)에서 접속이 막히는 것으로 확인되어, 재시도 없이 빨리 넘어갑니다(국내에서 실행하면 정상 수집). noAttach가 true인 게시판은 첨부를 자동으로 내려받을 수 없어 첨부 확인을 하지 않습니다.",
+  "_comment": "모니터링 대상 목록. 1~23번은 'AI공모사업_모니터링_대상목록_20261208.xlsx'의 '모니터링 대상' 시트를 옮긴 것이고, 24·25번(KEIT S-ROME 과제공고·수요조사)은 2026-12-10에, 26번(KEIT S-ROME 인터넷 공시)은 2026-12-14에 추가했습니다. enabled를 false로 바꾸면 수집에서 빠집니다. parser는 collector/parsers.py의 함수 이름입니다. fastFail이 true인 게시판은 GitHub 서버(해외)에서 접속이 막히는 것으로 확인되어, 재시도 없이 빨리 넘어갑니다(국내에서 실행하면 정상 수집). noAttach가 true인 게시판은 첨부를 자동으로 내려받을 수 없어 첨부 확인을 하지 않습니다.",
   "sources": [
     {
       "id": "nia-notice", "no": 1, "priority": "A", "group": "부처·전담기관",
@@ -201,6 +201,14 @@
       "method": "HTML 게시판", "parser": "keit_srome", "params": {"board": "dmnd", "pages": 2},
       "types": "참고", "kind": "notice", "enabled": true,
       "note": "산업부 R&D 기술수요조사(과제 기획 전 단계 — 다음 해 공모를 미리 파악). 목록 기본값이 '접수중'만이라 '최신순'으로 받음. 첨부는 읽지 않음(본문만). 2026-12-10 추가."
+    },
+    {
+      "id": "keit-dscls", "no": 26, "noAttach": true, "priority": "B", "group": "부처·전담기관",
+      "org": "KEIT", "orgFull": "한국산업기술기획평가원", "board": "S-ROME 수행 > R&D 공고 > 인터넷 공시",
+      "url": "https://srome.keit.re.kr/srome/biz/perform/opnnPrpsl/retrieveIntrnDsclsLstView.do?prgmId=XPG201020000",
+      "method": "HTML 게시판", "parser": "keit_srome", "params": {"board": "dscls", "pages": 2},
+      "types": "참고", "kind": "notice", "enabled": true,
+      "note": "산업부 R&D 신규 기획(대상)과제 인터넷 공시 — 공고 직전에 기획 내용을 공개하고 의견을 받는 단계라 곧 나올 공모를 미리 파악. 목록 기본값이 '접수중'만이라 '최신순'으로 받음. 첨부는 읽지 않음(본문만). 2026-12-14 추가."
     }
   ]
 }

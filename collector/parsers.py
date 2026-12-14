@@ -548,6 +548,9 @@ KEIT_BOARDS = {
     # 수요조사: 목록 기본값이 '접수중'만 보여 주므로 rcveSe=01(최신순)로 전체를 받는다
     "dmnd": {"list": "retrieveDmndSrvyLstView.do", "prgmId": "XPG201010000", "query": {"rcveSe": "01"},
              "view": "retrieveRndPlnnDtlView.do", "keys": ("sbjtPlnnAncmId",), "date": "공고일"},
+    # 인터넷 공시(신규 기획과제 사전 공시·의견 수렴): 수요조사와 같은 구조. 기본값 '접수중' → rcveSe=01(최신순)
+    "dscls": {"list": "retrieveIntrnDsclsLstView.do", "prgmId": "XPG201020000", "query": {"rcveSe": "01"},
+              "view": "retrieveIntrnDsclsDtlView.do", "keys": ("sbjtPlnnAncmId",), "date": "등록일"},
 }
 
 
