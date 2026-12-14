@@ -62,6 +62,10 @@ def classify(item: dict, source: dict) -> dict:
         apply += [w for w in hits(title, r.get("applyExtra", [])) if w not in apply]
     topic = hits(title, r["topic"])
     target = hits(full, r["target"])
+    # 우리 기관이 직접 참여하는 사업 분야(keywords.json의 ownField): 제목에 있으면 본문에 '공공기관' 같은 말이 없어도 대상으로 친다
+    for w in hits(title, r.get("ownField", [])):
+        if w not in target:
+            target.append(w)
     for w in context_hits(item.get("files") or "", r["target"]):   # 첨부파일 글자 (엑셀: 첨부 포함 본문에서 대상 확인)
         if w not in target:
             target.append(w)
